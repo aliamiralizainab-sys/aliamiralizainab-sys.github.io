@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Join the Samsung Forest – Pre-Register Now</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+
+      /* 🌲 FOREST BACKGROUND */
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('https://images.pexels.com/photos/167684/pexels-photo-167684.jpeg?auto=compress&cs=tinysrgb&w=1600')
+        center/cover no-repeat;
+
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 2.5rem 2rem;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      backdrop-filter: blur(3px);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0.35rem 0;
+    }
+
+    .highlight {
+      color: #7cf7a2;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    input[type="email"] {
+      padding: 0.75rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 0.75rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: #00a8ff;
+      color: #ffffff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #0090dd;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .note {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: #d0e8da;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Join the Samsung Forest</h1>
+    <p><span class="highlight">Buy a Galaxy, Plant a Tree.</span></p>
+    <p>Pre-register now to be part of the <strong>Self-Planting Day</strong> and watch your tree grow as part of the Samsung Forest.</p>
+
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Enter your email address" />
+      <button onclick="handleSubmit()">Pre-Register</button>
+    </div>
+
+    <p class="note" id="message"></p>
+  </div>
+
+  <script>
+    function handleSubmit() {
+      const emailInput = document.getElementById('email');
+      const message = document.getElementById('message');
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        message.textContent = 'Please enter your email to pre-register.';
+        message.style.color = '#ffb3b3';
+        return;
+      }
+
+      message.textContent = 'Thank you! You are pre-registered for the Samsung Forest event.';
+      message.style.color = '#7cf7a2';
+      emailInput.value = '';
+    }
+  </script>
+
+</body>
+</html>
